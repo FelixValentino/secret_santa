@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Secret Santa 🎁</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        input,
+        button {
+            width: 90%;
+            padding: 10px;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>🎅 Secret Santa 🎁</h2>
+
+        <input type="text" id="nameInput" placeholder="Masukkan nama kamu">
+        <button onclick="checkSanta()">Lihat Penerima</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        let santaData = {};
+
+        // BACA FILE TXT
+        fetch("secret_santa.txt")
+            .then(res => res.text())
+            .then(text => {
+                text.trim().split("\n").forEach(line => {
+                    let [giver, receiver] = line.split(":");
+                    santaData[giver.trim()] = receiver.trim();
+                });
+            });
+
+        function checkSanta() {
+            const name = document.getElementById("nameInput").value.trim();
+            const resultDiv = document.getElementById("result");
+
+            if (santaData[name]) {
+                resultDiv.innerHTML = `🎁 Kamu memberi kado ke:<br>${santaData[name]}`;
+            } else {
+                resultDiv.innerHTML = "❌ Nama tidak terdaftar";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
